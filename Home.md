@@ -64,6 +64,8 @@ RemoteApiRefreshToken          Property   string RemoteApiRefreshToken {get;set;
 
 Inherits all methods and properties from the HueFactory class. This class provides all of the controls you would typically associate with Hue lights, setting colour temperature, brightness, colour, saturation, turning the lights on and off or having them perform "breathe" actions. Methods to convert colours from RGB to CIE colour space are also provided.
 
+Note that the most utilised methods such as `SetHueLight` and `SetHueLightTransition` have multiple overloads, specifically for setting just brightness, brightness and colour temperature, brightness and XY...etc and can therefore be used for more than a single purpose.
+
 ```powershell
    TypeName: HueLight
 
