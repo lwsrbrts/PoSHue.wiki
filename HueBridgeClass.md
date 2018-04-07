@@ -1,5 +1,7 @@
 # HueBridge Class
 
+This class offers methods for obtaining information about all lights, groups and sensors on the bridge. It can also be used to obtain new "whitelist" entries and remove old ones as well as control lights linked to the Bridge.
+
 You can use the `[HueBridge]` class to get a whitelist entry (username) from your bridge. You use the whitelist entry as a username and password combination of sorts that you send to the bridge every time you want to control lights, groups or sensors. The bridge knows it has issued this whitelist entry and so permits the activity being requested.
 
 Since you need a whitelist entry before you can do anything, you must request one from the bridge. You'll no doubt recall the process you went through when you first got your Hue system where you had to press the link button on the bridge before your application could use it. Pressing the link button effectively puts the Bridge in a state where when the correct command is received, it issues a whitelist entry and stores it. The response to the command contains the whitelist entry such that the application that requested it can store it. PoSHue can do the same thing however, since the whitelist entry is not stored in memory, you should record it.
