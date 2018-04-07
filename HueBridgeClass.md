@@ -25,8 +25,7 @@ If you are using the local API (on your LAN), you must press the link button and
 
    **NB**: Linux and Mac users, this method requires the use of a Plug and Play search so you will see a message advising the search will not work on your platform. Get the IP address of your Bridge using your router first, then skip to step 5.
 
-2. This line only works on Windows. If you're using a Mac or Linux, you will need to discover your Bridge's IP address using your network or router.
-1. Windows users can run:
+2. This line only works on Windows. If you're using a Mac or Linux, you will need to discover your Bridge's IP address using your network or router. Windows users can run:
 
     ```powershell
     PS C:\>[HueBridge]::FindHueBridge()
@@ -38,18 +37,19 @@ If you are using the local API (on your LAN), you must press the link button and
 
 4. Instantiate a `[HueBridge]` class using your discovered (or known) Bridge IP address. Substitue your own bridge's IP address obviously.
 
-```powershell
- PS C:\>$Bridge = [HueBridge]::New('192.168.1.12')
-```
+    ```powershell
+    PS C:\>$Bridge = [HueBridge]::New('192.168.1.12')
+    ```
 
 5. Get the properties of the Bridge object.
 
-```powershell
-PS C:\>$Bridge
-```
+    ```powershell
+    PS C:\>$Bridge
+    ```
 
-6. You'll see just the IP address property for now. <br/>
-![alt-text](https://www.lewisroberts.com/wp-content/uploads/2016/04/bridgeobject.gif "Bridge Object")
+6. You'll see just the IP address property for now.
+
+    ![alt-text](https://www.lewisroberts.com/wp-content/uploads/2016/04/bridgeobject.gif "Bridge Object")
 
 7. A whitelist entry is sent by PoSHue with every command and is _required_ in order to change any settings on the bridge. The only way to get the key is to press the link button on your bridge and then run the command:
 
@@ -57,12 +57,12 @@ PS C:\>$Bridge
     PS C:\>$Bridge.GetNewAPIKey()
     ```
 
-9. You should get a string of characters and digits back. Record the returned entry for future use of PoSHue.
+8. You should get a string of characters and digits back. Record the returned entry for future use of PoSHue.
 
     ![alt-text](https://www.lewisroberts.com/wp-content/uploads/2016/04/getapikey.gif "GetNewAPIKey()")<br/>
     *In the preceding demo I used an emulator to demonstrate how to get a key. You would substitute in your own bridge IP!*
 
-10. Now that you have a whitelist entry stored in your bridge object, go ahead and get a list of the lights on the Bridge using:
+9. Now that you have a whitelist entry stored in your bridge object, go ahead and get a list of the lights on the Bridge using:
 
     ```powershell
     PS C:\>$Bridge.GetLightNames()
@@ -70,17 +70,17 @@ PS C:\>$Bridge
 
     ![alt-text](https://www.lewisroberts.com/wp-content/uploads/2016/04/bridgegetlightnames.gif "GetLightNames()")
 
-11. You should see a list (an array) of lights registered on the bridge. The Bridge uses numbers to refer to the lights - we humans aren't great at associating numbers with objects so it is possible to use the name of a light when using the other classes to control them, although if you prefer, you can also use the ID of the light.
+10. You should see a list (an array) of lights registered on the bridge. The Bridge uses numbers to refer to the lights - we humans aren't great at associating numbers with objects so it is possible to use the name of a light when using the other classes to control them, although if you prefer, you can also use the ID of the light.
 
-12. If you look to see what's in the `$Bridge` variable again by itself, you'll see that the `APIKey` property is set there too. As part of obtaining the whitelist entry (known as the `APIKey` property inside PoSHue), PoSHue sets the property so you can start using it straight away. Remember, save your whitelist entry somewhere - a good idea is something like a text file that's automatically read in during profile load.
+11. If you look to see what's in the `$Bridge` variable again by itself, you'll see that the `APIKey` property is set there too. As part of obtaining the whitelist entry (known as the `APIKey` property inside PoSHue), PoSHue sets the property so you can start using it straight away. Remember, save your whitelist entry somewhere - a good idea is something like a text file that's automatically read in during profile load.
 
-13. If you already have a whitelist entry, you can instantiate a `[HueBridge]` object immediately without having to request a new whitelist entry (you shouldn't generate new ones all the time, you only need the one and it can be used for all of the classes!). For example: 
- 
+12. If you already have a whitelist entry, you can instantiate a `[HueBridge]` object immediately without having to request a new whitelist entry (you shouldn't generate new ones all the time, you only need the one and it can be used for all of the classes!). For example:
+
     ```powershell
     PS C:\>$Bridge = [HueBridge]::New('192.168.1.12', '38cbd1cbcac542f9c26ad393739b7')
     ```
 
-14. If you are struggling with something or want to get an unabashed set of data (as a PowerShell `[PSObject]`) about your lights from the bridge, use:
+13. If you are struggling with something or want to get an unabashed set of data (as a PowerShell `[PSObject]`) about your lights from the bridge, use:
 
     ```powershell
     PS C:\>$Bridge.GetAllLights()
@@ -90,7 +90,7 @@ PS C:\>$Bridge
 
     You should of course assign the returned `[PSObject]` to a variable so that you can navigate it as you wish.
 
-15. Now you can test everything by seeing if you can control your lights! To turn all Hue Lights on or off (all lights will become the same state). Use:
+14. Now you can test everything by seeing if you can control your lights! To turn all Hue Lights on or off (all lights will become the same state). Use:
 
     ```powershell
     PS C:\>$Bridge.ToggleAllLights("On")

@@ -30,7 +30,7 @@ RemoteApiAccessTokenExpiryDate Property   int RemoteApiAccessTokenExpiryDate {ge
 RemoteApiRefreshToken          Property   string RemoteApiRefreshToken {get;set;}
 ```
 
-## HueBridge Class
+## [HueBridge Class](HueBridgeClass)
 
 Inherits all methods and properties from the HueFactory class. This class offers methods for obtaining information about all lights, groups and sensors on the bridge. It can also be used to obtain new "whitelist" entries and remove old ones.
 
