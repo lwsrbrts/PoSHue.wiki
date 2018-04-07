@@ -6,7 +6,13 @@ This page on the wiki will act as a kind of index permitting quick visibility of
 
 This is the base class which all other classes inherit. It provides basic methods for error handling, building request parameters and for interactions with the Philips Hue Remote API for the purposes of refreshing expired access tokens.
 
-```powershell
+```
+OverloadDefinitions
+-------------------
+HueFactory new()
+```
+
+```
    TypeName: HueFactory
 
 Name                           MemberType Definition
@@ -28,7 +34,16 @@ RemoteApiRefreshToken          Property   string RemoteApiRefreshToken {get;set;
 
 Inherits all methods and properties from the HueFactory class. This class offers methods for obtaining information about all lights, groups and sensors on the bridge. It can also be used to obtain new "whitelist" entries and remove old ones.
 
-```powershell
+```
+OverloadDefinitions
+-------------------
+HueBridge new(string Bridge)
+HueBridge new(string Bridge, string APIKey)
+HueBridge new(string RemoteApiAcccessToken, bool RemoteSession)
+HueBridge new(string RemoteApiAcccessToken, string APIKey, bool RemoteSession)
+```
+
+```
    TypeName: HueBridge
 
 Name                           MemberType Definition
@@ -66,7 +81,16 @@ Inherits all methods and properties from the HueFactory class. This class provid
 
 Note that the most utilised methods such as `SetHueLight` and `SetHueLightTransition` have multiple overloads, specifically for setting just brightness, brightness and colour temperature, brightness and XY...etc and can therefore be used for more than a single purpose.
 
-```powershell
+```
+OverloadDefinitions
+-------------------
+HueLight new(string Name, ipaddress Bridge, string APIKey)
+HueLight new(int LightId, ipaddress Bridge, string APIKey)
+HueLight new(string Name, string RemoteApiAcccessToken, string APIKey, bool RemoteSession)
+HueLight new(int LightId, string RemoteApiAcccessToken, string APIKey, bool RemoteSession)
+```
+
+```
    TypeName: HueLight
 
 Name                           MemberType Definition
@@ -111,7 +135,18 @@ XY                             Property   hashtable XY {get;set;}
 
 Inherits all methods and properties from the HueFactory class. This class offers the ability to create and control groups, create rooms etc.
 
-```powershell
+```
+OverloadDefinitions
+-------------------
+HueGroup new(string Bridge, string API)
+HueGroup new(string Name, string Bridge, string API)
+HueGroup new(int GroupId, string Bridge, string API)
+HueGroup new(string RemoteApiAcccessToken, string APIKey, bool RemoteSession)
+HueGroup new(int GroupId, string RemoteApiAcccessToken, string APIKey, bool RemoteSession)
+HueGroup new(string Name, string RemoteApiAcccessToken, string APIKey, bool RemoteSession)
+```
+
+```
    TypeName: HueGroup
 
 Name                           MemberType Definition
@@ -154,11 +189,20 @@ Saturation                     Property   int Saturation {get;set;}
 XY                             Property   hashtable XY {get;set;}
 ```
 
-## HueSensor Class
+## [HueSensor Class](HueSensorClass)
 
 Inherits all methods and properties from the HueFactory class. This class allows you to obtain data from the HueSensors (currently I'm only aware of the IR sensor). Since the properties that each sensor has may differ, this is a fairly generic class which simply places data in to variables which you can access to make other logic decisions. You may also switch sensors on or off.
 
-```powershell
+```
+OverloadDefinitions
+-------------------
+HueSensor new(string Bridge, string API)
+HueSensor new(string Name, string Bridge, string APIKey)
+HueSensor new(string RemoteApiAcccessToken, string APIKey, bool RemoteSession)
+HueSensor new(string Name, string RemoteApiAcccessToken, string APIKey, bool RemoteSession)
+```
+
+```
    TypeName: HueSensor
 
 Name                           MemberType Definition
@@ -184,4 +228,46 @@ RemoteApiAccessTokenExpiryDate Property   int RemoteApiAccessTokenExpiryDate {ge
 RemoteApiRefreshToken          Property   string RemoteApiRefreshToken {get;set;}
 Sensor                         Property   string Sensor {get;set;}
 SensorFriendlyName             Property   string SensorFriendlyName {get;set;}
+```
+
+# HueScene Class
+
+Inherits all methods and properties from the HueFactory class. This class allows you to list scenes and recall them as well as specifically set them. It is currently incomplete.
+
+```
+OverloadDefinitions
+-------------------
+HueScene new(string Bridge, string API)
+HueScene new(string Name, string Bridge, string APIKey)
+HueScene new(string RemoteApiAcccessToken, string APIKey, bool RemoteSession)
+HueScene new(string Name, string RemoteApiAcccessToken, string APIKey, bool RemoteSession)
+```
+
+```
+   TypeName: HueScene
+
+Name                           MemberType Definition
+----                           ---------- ----------
+Equals                         Method     bool Equals(System.Object obj)
+ExportAccessTokenToJson        Method     string ExportAccessTokenToJson()
+GetAllScenes                   Method     psobject GetAllScenes()
+GetAllScenesObject             Method     psobject GetAllScenesObject()
+GetHashCode                    Method     int GetHashCode()
+GetRemoteApiUsage              Method     psobject GetRemoteApiUsage()
+GetSceneNames                  Method     array GetSceneNames()
+GetStatus                      Method     void GetStatus()
+GetType                        Method     type GetType()
+RefreshAccessToken             Method     psobject RefreshAccessToken(string ExistingExpiredAccessToken, string ExistingValidRefreshToken, int ExpiryUnixTimeStamp)
+ResolvePs51HttpsCompatibility  Method     void ResolvePs51HttpsCompatibility()
+SetHueScene                    Method     psobject SetHueScene(string SceneID)
+ToString                       Method     string ToString()
+APIKey                         Property   string APIKey {get;set;}
+ApiUri                         Property   string ApiUri {get;set;}
+BridgeIP                       Property   ipaddress BridgeIP {get;set;}
+Data                           Property   psobject Data {get;set;}
+RemoteApiAccessToken           Property   string RemoteApiAccessToken {get;set;}
+RemoteApiAccessTokenExpiryDate Property   int RemoteApiAccessTokenExpiryDate {get;set;}
+RemoteApiRefreshToken          Property   string RemoteApiRefreshToken {get;set;}
+Scene                          Property   string Scene {get;set;}
+SceneFriendlyName              Property   string SceneFriendlyName {get;set;}
 ```
